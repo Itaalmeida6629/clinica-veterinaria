@@ -1,9 +1,19 @@
 import { Pessoa } from "./Pessoa";
 import { Consulta } from "./Consulta";
 
+export enum EspecialidadeVeterinario {
+  Clinico = "clinico",
+  Cirurgiao = "cirurgiao",
+}
+
+export enum TipoConsulta {
+  Rotina = "rotina",
+  Emergencia = "emergencia",
+}
+
 export class Veterinario extends Pessoa {
   private readonly _crmv: string;
-  private readonly _especialidade: string;
+  private readonly _especialidade: EspecialidadeVeterinario;
   private readonly _historicoConsultas: Consulta[] = [];
   private _disponivel: boolean = true;
 
@@ -13,7 +23,7 @@ export class Veterinario extends Pessoa {
     telefone: string,
     email: string,
     crmv: string,
-    especialidade: string
+    especialidade: EspecialidadeVeterinario
   ) {
     super(nome, cpf, telefone, email);
     this._crmv = crmv;
@@ -24,7 +34,7 @@ export class Veterinario extends Pessoa {
     return this._crmv;
   }
 
-  get especialidade(): string {
+  get especialidade(): EspecialidadeVeterinario {
     return this._especialidade;
   }
 
@@ -36,13 +46,13 @@ export class Veterinario extends Pessoa {
     return this._disponivel;
   }
 
-  calcularValorConsulta(tipoConsulta: string): number {
-    if (this._especialidade === "clinico") {
-      if (tipoConsulta === "rotina") return 150.0;
-      if (tipoConsulta === "emergencia") return 300.0;
-    } else if (this._especialidade === "cirurgiao") {
-      if (tipoConsulta === "rotina") return 250.0;
-      if (tipoConsulta === "emergencia") return 500.0;
+  calcularValorConsulta(tipoConsulta: TipoConsulta): number {
+    if (this._especialidade === EspecialidadeVeterinario.Clinico) {
+      if (tipoConsulta === TipoConsulta.Rotina) return 150.0;
+      if (tipoConsulta === TipoConsulta.Emergencia) return 300.0;
+    } else if (this._especialidade === EspecialidadeVeterinario.Cirurgiao) {
+      if (tipoConsulta === TipoConsulta.Rotina) return 250.0;
+      if (tipoConsulta === TipoConsulta.Emergencia) return 500.0;
     }
 
     return 0.0;

@@ -1,5 +1,5 @@
 import { ClinicaService } from "./service/ClinicaService";
-import { Veterinario } from "./model/Veterinario";
+import { EspecialidadeVeterinario, Veterinario } from "./model/Veterinario";
 import { Cachorro } from "./model/Cachorro";
 import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
@@ -18,7 +18,7 @@ class Main {
       "51999990001",
       "carlos@clinica.com",
       "CRMV-1234",
-      "clinico"
+      EspecialidadeVeterinario.Clinico
     );
     const v2 = new Veterinario(
       "Dra. Ana",
@@ -26,7 +26,7 @@ class Main {
       "51999990002",
       "ana@clinica.com",
       "CRMV-5678",
-      "cirurgiao"
+      EspecialidadeVeterinario.Cirurgiao
     );
 
     clinica.cadastrarVeterinario(v1);
