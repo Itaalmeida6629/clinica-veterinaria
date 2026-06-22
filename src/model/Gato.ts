@@ -26,4 +26,8 @@ export class Gato extends Animal {
   get pelagem(): string {
     return this._pelagem;
   }
+
+  override getCategoriaVacina(): string {
+    return "V4-felino";
+  }
 }

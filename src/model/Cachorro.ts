@@ -29,7 +29,15 @@ export class Cachorro extends Animal {
   }
 
   override getCategoriaVacina(): string {
-    return super.getCategoriaVacina() + (this._vacinado ? "-reforco" : "-primaria");
+    let categoria = "V10-grande";
+
+    if (this.porte === Porte.Pequeno) {
+      categoria = "V8-pequeno";
+    } else if (this.porte === Porte.Medio) {
+      categoria = "V8-medio";
+    }
+
+    return categoria + (this._vacinado ? "-reforco" : "-primaria");
   }
 
   override imprimirFicha(): void {

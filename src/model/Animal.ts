@@ -11,7 +11,7 @@ export enum Porte {
   Grande = "grande",
 }
 
-export class Animal {
+export abstract class Animal {
   constructor(
     private readonly _nome: string,
     private readonly _idade: number,
@@ -55,17 +55,7 @@ export class Animal {
     return this._cpfDono;
   }
 
-  getCategoriaVacina(): string {
-    if (this._especie === Especie.Cachorro) {
-      if (this._porte === Porte.Pequeno) return "V8-pequeno";
-      if (this._porte === Porte.Medio) return "V8-medio";
-      return "V10-grande";
-    } else if (this._especie === Especie.Gato) {
-      return "V4-felino";
-    }
-
-    return "";
-  }
+  abstract getCategoriaVacina(): string;
 
   imprimirFicha(): void {
     console.log("========== FICHA DO ANIMAL ==========");
