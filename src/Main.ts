@@ -7,10 +7,16 @@ import { Estoque } from "./model/Estoque";
 import { Porte } from "./model/Animal";
 import { FormaPagamento } from "./model/Consulta";
 import { FormatadorClinica } from "./presentation/FormatadorClinica";
+import { DescontoConsultaService } from "./service/DescontoConsultaService";
+import { NotificacaoConsultaService } from "./service/NotificacaoConsultaService";
+import { RelatorioClinicaService } from "./service/RelatorioClinicaService";
 
 class Main {
   static main(): void {
     const clinica = new ClinicaService();
+    const descontoService = new DescontoConsultaService();
+    const notificacaoService = new NotificacaoConsultaService();
+    const relatorioService = new RelatorioClinicaService();
 
     // ---- Cadastro de veterinários ----------------------------------------
     const v1 = new Veterinario(
@@ -69,7 +75,7 @@ class Main {
     c2.registrarPagamento(FormaPagamento.Cartao);
 
     // ---- Desconto --------------------------------------------------------
-    const desconto = clinica.calcularDesconto(c1);
+    const desconto = descontoService.calcularDesconto(c1);
     console.log("Desconto para Rex: R$" + desconto);
 
     // ---- Prontuário ------------------------------------------------------
@@ -97,11 +103,21 @@ class Main {
     const itensExpostos = estoque.getItens();
     console.log("Itens expostos ao código externo: " + itensExpostos.length);
 
-    // ---- Relatórios ------------------------------------------------------
-    clinica.gerarRelatorioConsultas();
-    clinica.gerarRelatorioAnimais();
+    // ---- Cancelamento ----------------------------------------------------
+    const motivoCancelamento = "Cliente solicitou reagendamento";
+    const consultaCancelada = clinica.cancelarConsulta(
+      c2.id,
+      motivoCancelamento
+    );
+    notificacaoService.enviarCancelamentoConsulta(
+      consultaCancelada,
+      motivoCancelamento
+    );
 
-    // ---- Cancelamento -------------------------------
+    // ---- Relatórios ------------------------------------------------------
+    relatorioService.gerarRelatorioConsultas(clinica.consultas);
+    relatorioService.gerarRelatorioAnimais(clinica.animais);
+
     try {
       clinica.cancelarConsulta(999, "ID inexistente");
     } catch (e) {
