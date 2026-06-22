@@ -6,6 +6,7 @@ import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
 import { Porte } from "./model/Animal";
 import { FormaPagamento } from "./model/Consulta";
+import { FormatadorClinica } from "./presentation/FormatadorClinica";
 
 class Main {
   static main(): void {
@@ -76,7 +77,7 @@ class Main {
     p.definirDiagnostico("Otite leve");
     p.definirPrescricao("Antifúngico tópico");
     p.adicionarObservacao("Animal agitado durante consulta");
-    p.enviarEmail();
+    console.log(FormatadorClinica.formatarMensagemEmailProntuario(p));
 
     // ---- Estoque ---------------------------------------------------------
     const estoque = new Estoque();
@@ -89,7 +90,9 @@ class Main {
     );
     estoque.adicionar(med);
 
-    estoque.alertarEstoqueBaixo();
+    for (const medicamento of estoque.getItensComEstoqueBaixo()) {
+      console.log(FormatadorClinica.formatarAlertaEstoqueBaixo(medicamento));
+    }
 
     const itensExpostos = estoque.getItens();
     console.log("Itens expostos ao código externo: " + itensExpostos.length);

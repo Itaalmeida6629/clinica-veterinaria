@@ -1,6 +1,7 @@
 import { Animal, Especie } from "../model/Animal";
 import { Consulta } from "../model/Consulta";
 import { Veterinario } from "../model/Veterinario";
+import { FormatadorClinica } from "../presentation/FormatadorClinica";
 
 export class ClinicaService {
   private readonly _animais: Animal[] = [];
@@ -96,7 +97,7 @@ export class ClinicaService {
     let receita = 0;
 
     for (const c of this.consultas) {
-      c.imprimirResumo();
+      console.log(FormatadorClinica.formatarResumoConsulta(c));
       if (c.pago) receita += c.valorConsulta;
       total++;
     }
@@ -107,7 +108,7 @@ export class ClinicaService {
   gerarRelatorioAnimais(): void {
     console.log("===== ANIMAIS CADASTRADOS =====");
     for (const a of this.animais) {
-      a.imprimirFicha();
+      console.log(FormatadorClinica.formatarFichaAnimal(a));
     }
   }
 

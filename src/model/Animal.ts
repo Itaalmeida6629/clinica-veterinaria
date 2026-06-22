@@ -56,22 +56,4 @@ export abstract class Animal {
   }
 
   abstract getCategoriaVacina(): string;
-
-  imprimirFicha(): void {
-    console.log("========== FICHA DO ANIMAL ==========");
-    console.log("Nome   : " + this._nome);
-    console.log("Espécie: " + this._especie);
-    console.log("Porte  : " + this._porte);
-    console.log("Peso   : " + this._peso + " kg");
-    console.log("Idade  : " + this._idade + " anos");
-    console.log(
-      "Dono   : " +
-        this._nomeDono +
-        " | CPF: " +
-        this._cpfDono +
-        " | Tel: " +
-        this._telefoneDono
-    );
-    console.log("=====================================");
-  }
 }

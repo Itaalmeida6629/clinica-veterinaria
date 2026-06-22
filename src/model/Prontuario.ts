@@ -13,6 +13,8 @@ export class Prontuario implements Registravel {
   private readonly _peso: number;
   private _diagnostico?: string;
   private _prescricao?: string;
+  private _registrado: boolean = false;
+  private _dataAtualizacao?: Date;
 
   constructor(id: number, animal: Animal) {
     this._id = id;
@@ -49,6 +51,14 @@ export class Prontuario implements Registravel {
     return this._prescricao;
   }
 
+  get registrado(): boolean {
+    return this._registrado;
+  }
+
+  get dataAtualizacao(): Date | undefined {
+    return this._dataAtualizacao;
+  }
+
   definirDiagnostico(diagnostico: string): void {
     this._diagnostico = diagnostico;
   }
@@ -58,28 +68,11 @@ export class Prontuario implements Registravel {
   }
 
   registrar(): void {
-    console.log("Prontuário #" + this._id + " registrado.");
+    this._registrado = true;
   }
 
   atualizar(): void {
-    console.log("Prontuário atualizado.");
-  }
-
-  imprimir(): void {
-    console.log(
-      "Prontuário #" +
-        this._id +
-        " | Animal: " +
-        this._animal.nome +
-        " | Diagnóstico: " +
-        this._diagnostico
-    );
-  }
-
-  enviarEmail(): void {
-    console.log(
-      "Enviando prontuário por email para " + this._animal.nomeDono
-    );
+    this._dataAtualizacao = new Date();
   }
 
   adicionarObservacao(obs: string): void {

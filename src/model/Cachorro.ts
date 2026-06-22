@@ -39,10 +39,4 @@ export class Cachorro extends Animal {
 
     return categoria + (this._vacinado ? "-reforco" : "-primaria");
   }
-
-  override imprimirFicha(): void {
-    super.imprimirFicha();
-    console.log("Raça   : " + this._raca);
-    console.log("Vacina : " + (this._vacinado ? "Em dia" : "Pendente"));
-  }
 }

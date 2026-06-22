@@ -108,28 +108,7 @@ export class Estoque {
     return [...this._itens];
   }
 
-  imprimirEstoque(): void {
-    console.log("===== ESTOQUE =====");
-    for (const m of this._itens) {
-      console.log(
-        m.nome +
-          " | " +
-          m.tipo +
-          " | Qtd: " +
-          m.quantidade +
-          " | Validade: " +
-          m.validade +
-          " | R$" +
-          m.preco
-      );
-    }
-  }
-
-  alertarEstoqueBaixo(): void {
-    for (const m of this._itens) {
-      if (m.quantidade < 5) {
-        console.log("ALERTA: estoque baixo para " + m.nome);
-      }
-    }
+  getItensComEstoqueBaixo(limite: number = 5): readonly Medicamento[] {
+    return this._itens.filter((m) => m.quantidade < limite);
   }
 }

@@ -112,21 +112,4 @@ export class Consulta {
   finalizar(): void {
     this._status = StatusConsulta.Finalizada;
   }
-
-  imprimirResumo(): void {
-    console.log(
-      "[Consulta #" +
-        this._id +
-        "] " +
-        this._animal.nome +
-        " | Vet: " +
-        this._veterinario +
-        " | Status: " +
-        this._status +
-        " | Valor: R$" +
-        this._valorConsulta +
-        " | Pago: " +
-        (this._pago ? "Sim" : "Não")
-    );
-  }
 }
