@@ -1,11 +1,43 @@
 export class Medicamento {
+  private readonly _nome: string;
+  private readonly _tipo: string;
+  private readonly _preco: number;
+  private _quantidade: number;
+  private readonly _validade: string;
+
   constructor(
-    private readonly _nome: string,
-    private readonly _tipo: string,
-    private readonly _preco: number,
-    private _quantidade: number,
-    private readonly _validade: string
-  ) {}
+    nome: string | null | undefined,
+    tipo: string | null | undefined,
+    preco: number,
+    quantidade: number,
+    validade: string | null | undefined
+  ) {
+    if (nome == null || nome.trim().length === 0) {
+      throw new Error("Nome do medicamento obrigatório");
+    }
+
+    if (tipo == null || tipo.trim().length === 0) {
+      throw new Error("Tipo do medicamento obrigatório");
+    }
+
+    if (!Number.isFinite(preco) || preco < 0) {
+      throw new Error("Preço do medicamento inválido");
+    }
+
+    if (!Number.isInteger(quantidade) || quantidade < 0) {
+      throw new Error("Quantidade do medicamento inválida");
+    }
+
+    if (validade == null || validade.trim().length === 0) {
+      throw new Error("Validade do medicamento obrigatória");
+    }
+
+    this._nome = nome;
+    this._tipo = tipo;
+    this._preco = preco;
+    this._quantidade = quantidade;
+    this._validade = validade;
+  }
 
   get nome(): string {
     return this._nome;
@@ -28,6 +60,14 @@ export class Medicamento {
   }
 
   baixar(qtd: number): void {
+    if (!Number.isInteger(qtd) || qtd <= 0) {
+      throw new Error("Quantidade de baixa inválida");
+    }
+
+    if (qtd > this._quantidade) {
+      throw new Error("Estoque insuficiente");
+    }
+
     this._quantidade -= qtd;
   }
 }
@@ -41,18 +81,23 @@ export class Estoque {
     this._itens.push(m);
   }
 
-  darBaixa(nomeMedicamento: string, qtd: number): boolean {
+  darBaixa(nomeMedicamento: string | null | undefined, qtd: number): boolean {
+    if (nomeMedicamento == null || nomeMedicamento.trim().length === 0) {
+      return false;
+    }
+
+    if (!Number.isInteger(qtd) || qtd <= 0) {
+      return false;
+    }
+
     for (const m of this._itens) {
       if (m.nome === nomeMedicamento) {
-        try {
-          if (m.quantidade < qtd) {
-            throw new Error("Estoque insuficiente");
-          }
-          m.baixar(qtd);
-          return true;
-        } catch (e) {
+        if (m.quantidade < qtd) {
           return false;
         }
+
+        m.baixar(qtd);
+        return true;
       }
     }
 
