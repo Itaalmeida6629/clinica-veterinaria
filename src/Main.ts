@@ -5,6 +5,7 @@ import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
 import { Porte } from "./model/Animal";
+import { FormaPagamento } from "./model/Consulta";
 
 class Main {
   static main(): void {
@@ -63,13 +64,8 @@ class Main {
     const c2 = clinica.agendarConsulta("Mimi", "Dra. Ana", new Date());
 
     // ---- Pagamento -------------------------------------------------------
-    c1.registrarPagamento("pix");
-
-    try {
-      c2.registrarPagamento("Cartao");
-    } catch (e) {
-      console.log("Erro no pagamento: " + (e as Error).message);
-    }
+    c1.registrarPagamento(FormaPagamento.Pix);
+    c2.registrarPagamento(FormaPagamento.Cartao);
 
     // ---- Desconto --------------------------------------------------------
     const desconto = clinica.calcularDesconto(c1);

@@ -1,14 +1,26 @@
 import { Animal } from "./Animal";
 
+export enum StatusConsulta {
+  Agendada = "agendada",
+  Cancelada = "cancelada",
+  Finalizada = "finalizada",
+}
+
+export enum FormaPagamento {
+  Pix = "pix",
+  Cartao = "cartao",
+  Dinheiro = "dinheiro",
+}
+
 export class Consulta {
   private readonly _id: number;
   private readonly _animal: Animal;
   private readonly _veterinario: string;
   private readonly _dataHora: Date;
-  private _status: string;
+  private _status: StatusConsulta;
   private _motivoCancelamento?: string;
   private readonly _valorConsulta: number;
-  private _formaPagamento?: string;
+  private _formaPagamento?: FormaPagamento;
   private _pago: boolean;
 
   constructor(
@@ -32,7 +44,7 @@ export class Consulta {
     this._veterinario = veterinario;
     this._dataHora = dataHora;
     this._valorConsulta = valorConsulta;
-    this._status = "agendada";
+    this._status = StatusConsulta.Agendada;
     this._pago = false;
   }
 
@@ -52,7 +64,7 @@ export class Consulta {
     return this._dataHora;
   }
 
-  get status(): string {
+  get status(): StatusConsulta {
     return this._status;
   }
 
@@ -64,7 +76,7 @@ export class Consulta {
     return this._valorConsulta;
   }
 
-  get formaPagamento(): string | undefined {
+  get formaPagamento(): FormaPagamento | undefined {
     return this._formaPagamento;
   }
 
@@ -72,26 +84,18 @@ export class Consulta {
     return this._pago;
   }
 
-  registrarPagamento(forma: string): void {
-    if (
-      forma === "pix" ||
-      forma === "cartao" ||
-      forma === "dinheiro"
-    ) {
-      this._formaPagamento = forma;
-      this._pago = true;
-    } else {
-      throw new Error("Forma de pagamento inválida: " + forma);
-    }
+  registrarPagamento(forma: FormaPagamento): void {
+    this._formaPagamento = forma;
+    this._pago = true;
   }
 
   cancelar(motivo: string): void {
-    this._status = "cancelada";
+    this._status = StatusConsulta.Cancelada;
     this._motivoCancelamento = motivo;
   }
 
   finalizar(): void {
-    this._status = "finalizada";
+    this._status = StatusConsulta.Finalizada;
   }
 
   imprimirResumo(): void {
