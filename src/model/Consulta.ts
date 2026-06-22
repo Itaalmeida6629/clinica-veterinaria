@@ -25,18 +25,29 @@ export class Consulta {
 
   constructor(
     id: number,
-    animal: Animal,
-    veterinario: string,
-    dataHora: Date,
+    animal: Animal | null | undefined,
+    veterinario: string | null | undefined,
+    dataHora: Date | null | undefined,
     valorConsulta: number
   ) {
-    try {
-      if (animal === null) throw new Error("animal nulo");
-      if (valorConsulta < 0) throw new Error("valor negativo");
-      if (veterinario === null || veterinario.length === 0)
-        throw new Error("sem veterinário");
-    } catch (e) {
-      console.log("Aviso: " + (e as Error).message);
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new Error("ID da consulta inválido");
+    }
+
+    if (animal == null) {
+      throw new Error("Animal obrigatório");
+    }
+
+    if (veterinario == null || veterinario.trim().length === 0) {
+      throw new Error("Veterinário obrigatório");
+    }
+
+    if (!(dataHora instanceof Date) || Number.isNaN(dataHora.getTime())) {
+      throw new Error("Data da consulta inválida");
+    }
+
+    if (!Number.isFinite(valorConsulta) || valorConsulta < 0) {
+      throw new Error("Valor da consulta inválido");
     }
 
     this._id = id;
