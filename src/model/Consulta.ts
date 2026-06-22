@@ -100,7 +100,11 @@ export class Consulta {
     this._pago = true;
   }
 
-  cancelar(motivo: string): void {
+  cancelar(motivo: string | null | undefined): void {
+    if (motivo == null || motivo.trim().length === 0) {
+      throw new Error("Motivo de cancelamento obrigatório");
+    }
+
     this._status = StatusConsulta.Cancelada;
     this._motivoCancelamento = motivo;
   }

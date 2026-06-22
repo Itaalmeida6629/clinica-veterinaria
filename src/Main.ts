@@ -99,7 +99,11 @@ class Main {
     clinica.gerarRelatorioAnimais();
 
     // ---- Cancelamento -------------------------------
-    clinica.cancelarConsulta(999, "ID inexistente");
+    try {
+      clinica.cancelarConsulta(999, "ID inexistente");
+    } catch (e) {
+      console.log("Erro no cancelamento: " + (e as Error).message);
+    }
   }
 }
 

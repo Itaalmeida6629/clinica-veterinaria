@@ -64,7 +64,11 @@ export class ClinicaService {
   // CANCELAMENTO
   // -----------------------------------------------------------------------
 
-  cancelarConsulta(id: number, motivo: string): void {
+  cancelarConsulta(id: number, motivo: string | null | undefined): void {
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new Error("ID da consulta inválido");
+    }
+
     for (const c of this._consultas) {
       if (c.id === id) {
         c.cancelar(motivo);
@@ -78,6 +82,8 @@ export class ClinicaService {
         return;
       }
     }
+
+    throw new Error("Consulta não encontrada: " + id);
   }
 
   // -----------------------------------------------------------------------
