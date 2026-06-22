@@ -1,4 +1,4 @@
-import { Animal } from "./Animal";
+import { Animal, Especie, Porte } from "./Animal";
 
 export class Gato extends Animal {
   constructor(
@@ -11,7 +11,7 @@ export class Gato extends Animal {
     telefoneDono: string,
     cpfDono: string
   ) {
-    super(nome, idade, peso, "gato", "pequeno", nomeDono, telefoneDono, cpfDono);
+    super(nome, idade, peso, Especie.Gato, Porte.Pequeno, nomeDono, telefoneDono, cpfDono);
     this._ehCastrado = ehCastrado;
     this._pelagem = pelagem;
   }

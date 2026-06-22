@@ -1,13 +1,23 @@
-type Especie = "cachorro" | "gato" | "passaro" | "reptil";
-type Porte = "pequeno" | "medio" | "grande";
+export enum Especie {
+  Cachorro = "cachorro",
+  Gato = "gato",
+  Passaro = "passaro",
+  Reptil = "reptil",
+}
+
+export enum Porte {
+  Pequeno = "pequeno",
+  Medio = "medio",
+  Grande = "grande",
+}
 
 export class Animal {
   constructor(
     private readonly _nome: string,
     private readonly _idade: number,
     private readonly _peso: number,
-    private readonly _especie: string,
-    private readonly _porte: string,
+    private readonly _especie: Especie,
+    private readonly _porte: Porte,
     private readonly _nomeDono: string,
     private readonly _telefoneDono: string,
     private readonly _cpfDono: string
@@ -25,11 +35,11 @@ export class Animal {
     return this._peso;
   }
 
-  get especie(): string {
+  get especie(): Especie {
     return this._especie;
   }
 
-  get porte(): string {
+  get porte(): Porte {
     return this._porte;
   }
 
@@ -46,11 +56,11 @@ export class Animal {
   }
 
   getCategoriaVacina(): string {
-    if (this._especie === "cachorro") {
-      if (this._porte === "pequeno") return "V8-pequeno";
-      if (this._porte === "medio") return "V8-medio";
+    if (this._especie === Especie.Cachorro) {
+      if (this._porte === Porte.Pequeno) return "V8-pequeno";
+      if (this._porte === Porte.Medio) return "V8-medio";
       return "V10-grande";
-    } else if (this._especie === "gato") {
+    } else if (this._especie === Especie.Gato) {
       return "V4-felino";
     }
 

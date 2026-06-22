@@ -4,6 +4,7 @@ import { Cachorro } from "./model/Cachorro";
 import { Gato } from "./model/Gato";
 import { Prontuario } from "./model/Prontuario";
 import { Estoque } from "./model/Estoque";
+import { Porte } from "./model/Animal";
 
 class Main {
   static main(): void {
@@ -35,7 +36,7 @@ class Main {
       "Rex",
       3,
       12.5,
-      "grande",
+      Porte.Grande,
       "Labrador",
       false,
       "João Silva",
